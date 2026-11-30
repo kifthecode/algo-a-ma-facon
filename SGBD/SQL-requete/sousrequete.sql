@@ -11,7 +11,9 @@ where sal > ( select  avg(sal) from emp  ) order by sal desc ;
 
 -- Q3 – Ecrire une requête qui affichera le numéro et le nom de tous les employés qui travaillent avec une personne dont le nom contient un T (dans le même département).
 
-
+select empno, ename
+from emp
+where ename  in (select ename  from emp );
 
 -- Q4 – Afficher le nom, le numéro de département, le poste de tous les employés dont la localisation du département est DALLAS.
 
