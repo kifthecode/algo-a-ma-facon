@@ -28,6 +28,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "exo agregat", "exo agregat"
 		sgbd aviation.sql = sgbd aviation.sql
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sous requete", "sous requete", "{DD6E492B-C467-47DC-8585-685FE8432EAA}"
+	ProjectSection(SolutionItems) = preProject
+		sousrequete.sql = sousrequete.sql
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

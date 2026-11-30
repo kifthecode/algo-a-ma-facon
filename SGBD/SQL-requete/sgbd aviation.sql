@@ -149,7 +149,7 @@ JOIN vol v ON v.pilno = p.pilno
 WHERE v.voldep = p.piladr
    OR v.volarr = p.piladr;
 
--- Q26 Pilotes ayant un homonyme (un autre pilote avec le même nom) erreur il doit avoir 15 au lieu de 18 
+-- Q26 Pilotes ayant un homonyme (un autre pilote avec le même nom)
 SELECT p.pilno, p.pilnom
 FROM pilote p
 WHERE EXISTS (SELECT 1
@@ -163,7 +163,7 @@ SELECT v.volno,
 FROM vol v
 JOIN avion a ON a.avno = v.avno;
 
--- Q28 Pilotes qui n'ont jamais volé sur un AIRBUS (y compris ceux sans aucun vol)
+-- Q28 Pilotes qui n'ont jamais volé sur un AIRBUS (y compris ceux sans aucun vol) 
 SELECT p.pilnom
 FROM pilote p
 WHERE NOT EXISTS (SELECT 1
@@ -188,17 +188,21 @@ UNION
 SELECT volarr FROM vol
 ORDER BY ville;
 
-
--- Q31 -- lister tous les pilotes qui ont ete affecté a un vol qui est parti de PARIS ou bien de BRUXELLE
+-- Q31 -- lister tous les pilotes qui ont ete affecté a un vol qui est parti de PARIS ou bien de breuxelle
 
 SELECT DISTINCT p.pilnom 
 FROM pilote p
 JOIN vol v ON v.pilno = p.pilno
 WHERE v.voldep = 'PARIS'
-or v.voldep = 'PEKIN'
+or v.voldep = 'BRUXELLE'
 order by pilnom;
 
 
 
--- Q32 -- lister les pilotes qui ont ete a deja affecte a un vol qui est parti de PARIS et aussi a un vol parti de BRUXELLE
+-- Q32 -- lister les pilotes qui ont ete a deja affecte a un vol qui est parti de PARIS et aussi a un vol parti de Bruxelle
+SELECT DISTINCT p.pilnom 
+FROM pilote p
+JOIN vol v ON v.pilno = p.pilno
+WHERE v.voldep = 'PARIS'
+and p.pilno in (select pilno from vol where voldep = 'BRUXELLE' ); 
 
