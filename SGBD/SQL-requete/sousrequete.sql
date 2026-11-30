@@ -4,10 +4,9 @@ select ename, hiredate
 from emp 
 where deptno = (select deptno from emp where ename = 'BLAKE') and ename <> 'BLAKE';
 
--- Q2 – Afficher le numéro et le nom de tous les employés qui ont un salaire supérieur à la moyenne. Trier les résultats par ordre de salaire décroissant.
 select empno, ename 
 from emp 
-where sal = ( select max(sal) from emp where sal > sal );
+where sal > ( select  avg(sal) from emp  ) order by sal desc ;
 
 
 -- Q3 – Ecrire une requête qui affichera le numéro et le nom de tous les employés qui travaillent avec une personne dont le nom contient un T (dans le même département).
