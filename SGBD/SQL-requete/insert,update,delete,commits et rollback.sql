@@ -56,11 +56,11 @@ FROM emp;
 SELECT *
 FROM dept;
 
--- On annule pour retrouver la base dans son état initial
-ROLLBACK;
--- (COMMIT; pour garder les changements)
-
--- Q9 : la liste des changements manque dans le PDF.
--- BEGIN;
--- ... changements demandés ...
--- ROLLBACK; ou COMMIT;
+Q9 -- Réaliser les changements ci-après dans une même transaction. Prévoir la possibilité d'annuler ces changements :
+	--Insérer un nouveau département (le numéro 50)
+	--Affecter tous les employés du département 20 au département 50
+	--Supprimer le département 20
+	--Vérifier en visualisant le contenu des tables
+	--Annuler la suppression du département 20
+	--Valider les changements en suspens pour les rendre permanents
+	--Vérifier en visualisant le contenu des tables.
