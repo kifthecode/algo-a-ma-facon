@@ -33,6 +33,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sous requete", "sous requet
 		sousrequete.sql = sousrequete.sql
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "vue", "vue", "{B63532EA-2F4E-41C1-BB63-9F8F9AA4AEAC}"
+	ProjectSection(SolutionItems) = preProject
+		vue.sql = vue.sql
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
